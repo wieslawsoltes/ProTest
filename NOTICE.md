@@ -12,6 +12,8 @@ The renderer implementation in
 [Avalonia 12.1.4](https://github.com/AvaloniaUI/Avalonia/tree/2d79ba55fae1b1e71c69f93a668080c9029e6a31).
 ProTest adapts it to the geometry APIs in
 [Avalonia 12.2.0](https://github.com/AvaloniaUI/Avalonia/releases/tag/12.2.0).
+The headless platform and shared tests for ProTest 12.2.1 were checked against
+[Avalonia 12.2.1](https://github.com/AvaloniaUI/Avalonia/tree/f82550b9cd828c89a362de308cf57e433b6f147f/src/Headless).
 
 ProTest changes include standalone NuGet dependencies, package metadata,
 the xUnit 4.x adapter, cancellable session shutdown and cleanup, regression

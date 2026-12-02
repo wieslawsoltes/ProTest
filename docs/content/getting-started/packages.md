@@ -7,13 +7,13 @@ doc-type: how-to
 
 | Package | Includes | xUnit dependency | Avalonia |
 | --- | --- | --- | --- |
-| `ProTest.Avalonia.Headless` | Platform, sessions, input, trees, automation, recording | None | Exactly 12.2.0 |
-| `ProTest.Avalonia.Headless.XUnit.v3` | Headless package and xUnit 3 adapter | 3.2.2, constrained to 3.x | Exactly 12.2.0 |
-| `ProTest.Avalonia.Headless.XUnit.v4` | Headless package and xUnit 4 adapter | 4.0.2, constrained to 4.x | Exactly 12.2.0 |
+| `ProTest.Avalonia.Headless` | Platform, sessions, input, trees, automation, recording | None | Exactly 12.2.1 |
+| `ProTest.Avalonia.Headless.XUnit.v3` | Headless package and xUnit 3 adapter | 3.2.2, constrained to 3.x | Exactly 12.2.1 |
+| `ProTest.Avalonia.Headless.XUnit.v4` | Headless package and xUnit 4 adapter | 4.0.2, constrained to 4.x | Exactly 12.2.1 |
 
-This documentation covers ProTest **12.2.0**. Check the [NuGet listing](https://www.nuget.org/packages/ProTest.Avalonia.Headless) for published versions or [consume a local build](#consume-a-local-build). All packages contain `net8.0` and `net10.0` assets. Install an adapter to receive the headless package transitively, or install the headless package on its own for manual sessions and other test harnesses.
+This documentation covers ProTest **12.2.1**. Check the [NuGet listing](https://www.nuget.org/packages/ProTest.Avalonia.Headless) for published versions or [consume a local build](#consume-a-local-build). All packages contain `net8.0` and `net10.0` assets. Install an adapter to receive the headless package transitively, or install the headless package on its own for manual sessions and other test harnesses.
 
-Official Avalonia dependencies are pinned to the stable **12.2.0** release.
+Official Avalonia dependencies are pinned to the stable **12.2.1** release.
 
 ## Central Package Management and desktop applications
 
@@ -26,8 +26,8 @@ For example, use these entries in `Directory.Packages.props`:
     <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
   </PropertyGroup>
   <ItemGroup>
-    <PackageVersion Include="Avalonia.Desktop" Version="12.2.0" />
-    <PackageVersion Include="ProTest.Avalonia.Headless.XUnit.v4" Version="12.2.0" />
+    <PackageVersion Include="Avalonia.Desktop" Version="12.2.1" />
+    <PackageVersion Include="ProTest.Avalonia.Headless.XUnit.v4" Version="12.2.1" />
   </ItemGroup>
 </Project>
 ```
@@ -41,7 +41,7 @@ and ProTest when their versions match. Remove a central HarfBuzz entry added
 only as a workaround. If your project directly references HarfBuzz, keep its
 central entry at the same Avalonia version.
 
-Mixing Desktop 12.2.0 with ProTest 12.1.5 can produce `NU1608` dependency
+Mixing Desktop 12.2.1 with ProTest 12.2.0 can produce `NU1608` dependency
 constraint warnings. Pinning only HarfBuzz does not resolve the underlying
 Avalonia mismatch. Update ProTest alongside the application's Avalonia
 packages; do not suppress the warning or force newer private APIs through
@@ -70,7 +70,7 @@ The upstream helper namespace remains available after moving from the separate `
 1. Remove direct references to official `Avalonia.Headless` and `Avalonia.Headless.XUnit`, and the old standalone `HeadlessTestingFramework` project/package.
 2. Add exactly one ProTest xUnit adapter and the matching xUnit runner package from the [quick start](xunit.md).
 3. Keep existing `using Avalonia.Headless`, `using Avalonia.Headless.XUnit`, and helper namespace imports.
-4. Align other Avalonia references, including themes, Skia, and application projects, to **12.2.0**.
+4. Align other Avalonia references, including themes, Skia, and application projects, to **12.2.1**.
 5. Rebuild and run tests with the selected runner.
 
 The xUnit framework's 4.x releases still use NuGet names beginning `xunit.v3` and namespaces `Xunit` / `Xunit.v3`. The ProTest `.v4` suffix selects the adapter for those releases.

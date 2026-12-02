@@ -35,12 +35,12 @@ runs in-process; real Appium server testing is documented separately.
 
 | Package | NuGet | Purpose | Tested xUnit version | Avalonia version |
 | --- | --- | --- | --- | --- |
-| `ProTest.Avalonia.Headless` | [![NuGet](https://img.shields.io/nuget/v/ProTest.Avalonia.Headless.svg)](https://www.nuget.org/packages/ProTest.Avalonia.Headless) | Headless platform, test sessions, and testing helpers | Framework independent | **12.2.0**, exact |
-| `ProTest.Avalonia.Headless.XUnit.v3` | [![NuGet](https://img.shields.io/nuget/v/ProTest.Avalonia.Headless.XUnit.v3.svg)](https://www.nuget.org/packages/ProTest.Avalonia.Headless.XUnit.v3) | xUnit 3.x adapter | **3.2.2** | **12.2.0**, exact |
-| `ProTest.Avalonia.Headless.XUnit.v4` | [![NuGet](https://img.shields.io/nuget/v/ProTest.Avalonia.Headless.XUnit.v4.svg)](https://www.nuget.org/packages/ProTest.Avalonia.Headless.XUnit.v4) | xUnit 4.x adapter | **4.0.2** | **12.2.0**, exact |
+| `ProTest.Avalonia.Headless` | [![NuGet](https://img.shields.io/nuget/v/ProTest.Avalonia.Headless.svg)](https://www.nuget.org/packages/ProTest.Avalonia.Headless) | Headless platform, test sessions, and testing helpers | Framework independent | **12.2.1**, exact |
+| `ProTest.Avalonia.Headless.XUnit.v3` | [![NuGet](https://img.shields.io/nuget/v/ProTest.Avalonia.Headless.XUnit.v3.svg)](https://www.nuget.org/packages/ProTest.Avalonia.Headless.XUnit.v3) | xUnit 3.x adapter | **3.2.2** | **12.2.1**, exact |
+| `ProTest.Avalonia.Headless.XUnit.v4` | [![NuGet](https://img.shields.io/nuget/v/ProTest.Avalonia.Headless.XUnit.v4.svg)](https://www.nuget.org/packages/ProTest.Avalonia.Headless.XUnit.v4) | xUnit 4.x adapter | **4.0.2** | **12.2.1**, exact |
 
 All three packages target **.NET 8 and .NET 10**. This checkout builds ProTest
-**12.2.0** against Avalonia **12.2.0**. The NuGet badges show the published
+**12.2.1** against Avalonia **12.2.1**. The NuGet badges show the published
 versions. New Avalonia versions require a tested ProTest release because the
 headless platform uses version-specific internals.
 
@@ -55,7 +55,7 @@ Install **one adapter per test project**. Both expose the original
 `.v3` and `.v4` suffixes. The headless assembly remains `Avalonia.Headless`.
 Remove official `Avalonia.Headless` / `Avalonia.Headless.XUnit` package
 references when migrating: ProTest supplies those types and assembly identities.
-Keep other Avalonia packages, such as themes and Skia, at version **12.2.0**.
+Keep other Avalonia packages, such as themes and Skia, at version **12.2.1**.
 
 For Central Package Management, update ProTest alongside `Avalonia.Desktop`.
 Matching versions do not need a separate HarfBuzz override. Align all Avalonia
@@ -77,7 +77,7 @@ xUnit 4.x and supports `dotnet test` with the VSTest runner:
     <Nullable>enable</Nullable>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="ProTest.Avalonia.Headless.XUnit.v4" Version="12.2.0" />
+    <PackageReference Include="ProTest.Avalonia.Headless.XUnit.v4" Version="12.2.1" />
     <PackageReference Include="xunit.v3.mtp-off" Version="4.0.2" />
     <PackageReference Include="xunit.runner.visualstudio" Version="4.0.1" PrivateAssets="all" />
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.11.0" />
@@ -227,7 +227,7 @@ automatically receive dispatcher affinity.
 ## Rendering tests
 
 For real pixel rendering, reference `Avalonia.Skia` and your theme package
-at **12.2.0**, then configure:
+at **12.2.1**, then configure:
 
 ```csharp
 public static AppBuilder BuildAvaloniaApp() =>
@@ -268,7 +268,7 @@ cannot interrupt synchronous code that blocks the UI thread.
 
 The standalone headless project uses Avalonia's supported build opt-in for
 unstable private APIs and pins its official Avalonia dependencies to
-`[12.2.0]`. This selects the implementation assemblies rather than the
+`[12.2.1]`. This selects the implementation assemblies rather than the
 restricted public reference assemblies.
 
 Internal friend access additionally requires the original `Avalonia.Headless`
