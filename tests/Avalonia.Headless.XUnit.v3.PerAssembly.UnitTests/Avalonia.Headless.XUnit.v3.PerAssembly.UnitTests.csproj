@@ -7,6 +7,9 @@
     <IsPackable>false</IsPackable>
     <Nullable>disable</Nullable>
     <DefineConstants>$(DefineConstants);XUNIT</DefineConstants>
+    <!-- Signed with the Avalonia key so the headless assembly's InternalsVisibleTo declarations apply. -->
+    <SignAssembly>true</SignAssembly>
+    <AssemblyOriginatorKeyFile>../../build/avalonia.snk</AssemblyOriginatorKeyFile>
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="xunit.v3.mtp-off" Version="$(XunitV3Version)" />

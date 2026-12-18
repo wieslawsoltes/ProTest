@@ -3,6 +3,8 @@
 using System;
 using System.Threading;
 using System.Threading.Tasks;
+using Avalonia.Controls;
+using Avalonia.Media;
 using Avalonia.Threading;
 
 namespace Avalonia.Headless.UnitTests;
@@ -64,4 +66,51 @@ public class HeadlessUnitTestSessionTests
 
         AssertHelper.Equal(42, result);
     }
+
+#if PERTEST
+    // A PerAssembly session keeps its application in the root locator for the whole run:
+    // a PerTest session started next to it would reset the dispatcher that application runs on.
+#if NUNIT
+    [Test]
+#elif XUNIT
+    [Fact]
+#endif
+    public async Task Sessions_On_Different_Threads_Should_Render_Predefined_TextDecorations()
+    {
+        await using var first = HeadlessUnitTestSession.StartNew(typeof(TestApplication));
+        await using var second = HeadlessUnitTestSession.StartNew(typeof(TestApplication));
+
+#if NUNIT
+        var cancellationToken = CancellationToken.None;
+#elif XUNIT
+        var cancellationToken = TestContext.Current.CancellationToken;
+#endif
+
+        // Both sessions are alive at the same time, so their dispatch loops run on different threads.
+        var firstThreadId = await first.Dispatch(RenderUnderlinedText, cancellationToken)
+            .WaitAsync(TimeSpan.FromSeconds(10), cancellationToken);
+        var secondThreadId = await second.Dispatch(RenderUnderlinedText, cancellationToken)
+            .WaitAsync(TimeSpan.FromSeconds(10), cancellationToken);
+
+        AssertHelper.True(firstThreadId != secondThreadId);
+
+        static int RenderUnderlinedText()
+        {
+            var window = new Window
+            {
+                Content = new TextBlock { Text = "Hello, World!", TextDecorations = TextDecorations.Underline },
+                Width = 100,
+                Height = 100
+            };
+
+            window.Show();
+
+            using var frame = window.CaptureRenderedFrame();
+
+            AssertHelper.NotNull(frame);
+
+            return Environment.CurrentManagedThreadId;
+        }
+    }
+#endif
 }
